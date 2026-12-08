@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2F5BC8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Flashcards</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="backBtn" class="icon-btn hidden" aria-label="Back">&lsaquo;</button>
+    <h1 id="title">Flashcards</h1>
+  </header>
+
+  <main>
+    <section id="homeScreen">
+      <div id="deckList"></div>
+      <form id="deckForm" class="row">
+        <input id="deckName" placeholder="New deck name" maxlength="40" required>
+        <button type="submit" class="primary">Add deck</button>
+      </form>
+    </section>
+
+    <section id="deckScreen" class="hidden">
+      <div class="row">
+        <button id="studyBtn" class="primary">Study</button>
+        <button id="renameBtn">Rename</button>
+        <button id="deleteDeckBtn" class="danger">Delete</button>
+      </div>
+      <form id="renameForm" class="row hidden">
+        <input id="renameInput" maxlength="40" required>
+        <button type="submit">Save</button>
+      </form>
+      <form id="cardForm" class="card-form">
+        <input id="frontInput" placeholder="Front (question)" required>
+        <input id="backInput" placeholder="Back (answer)" required>
+        <div class="row">
+          <button type="submit" id="cardSubmit" class="primary">Add card</button>
+          <button type="button" id="cancelEdit" class="hidden">Cancel</button>
+        </div>
+      </form>
+      <input id="searchInput" type="search" placeholder="Search cards">
+      <p id="cardCount" class="muted"></p>
+      <ul id="cardList"></ul>
+    </section>
+
+    <section id="studyScreen" class="hidden">
+      <p id="progressText" class="muted"></p>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="flashcard" class="flashcard" tabindex="0">
+        <div class="inner">
+          <div class="face front" id="cardFront"></div>
+          <div class="face back" id="cardBack"></div>
+        </div>
+      </div>
+      <p id="hint" class="muted hint">Tap the card to see the answer</p>
+      <div id="answerButtons" class="row answer-buttons hidden">
+        <button id="againBtn" class="danger">Again</button>
+        <button id="knewBtn" class="primary">I knew it</button>
+      </div>
+    </section>
+
+    <section id="doneScreen" class="hidden">
+      <h2>Well done!</h2>
+      <p id="resultText"></p>
+      <div class="row">
+        <button id="restartBtn" class="primary">Study again</button>
+        <button id="doneBackBtn">Back to deck</button>
+      </div>
+    </section>
+  </main>
+
+  <p id="offlineNote" class="offline hidden">You are offline. Your cards still work.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>

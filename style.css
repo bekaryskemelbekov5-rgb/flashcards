@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #F4F6FB;
+  color: #1C2540;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #2F5BC8;
+  color: #FFFFFF;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: 16px;
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #E3E8F5;
+  color: #1C2540;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
+  background: #2F5BC8;
+  color: #FFFFFF;
+}
+
+button.danger {
+  background: #FBE3E3;
+  color: #A12525;
+}
+
+.icon-btn {
+  padding: 0 10px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 32px;
+  line-height: 1;
+}
+
+input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #C9D1E6;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.row input {
+  flex: 1;
+}
+
+.deck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.deck h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.deck .arrow {
+  color: #2F5BC8;
+  font-size: 26px;
+}
+
+.muted {
+  margin: 4px 0;
+  color: #5A6478;
+  font-size: 14px;
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.card-form .row {
+  margin: 0;
+}
+
+#cardList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#cardList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+#cardList .text b {
+  display: block;
+}
+
+#cardList .actions {
+  display: flex;
+  gap: 6px;
+}
+
+#cardList .actions button {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.progress {
+  height: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #DDE3F1;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: #2F5BC8;
+  transition: width 0.3s;
+}
+
+.flashcard {
+  height: 260px;
+  perspective: 1000px;
+  cursor: pointer;
+  outline: none;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: 24px;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  background: #FFFFFF;
+}
+
+.back {
+  background: #2F5BC8;
+  color: #FFFFFF;
+  transform: rotateY(180deg);
+}
+
+.hint {
+  text-align: center;
+}
+
+.answer-buttons button {
+  flex: 1;
+}
+
+#doneScreen {
+  text-align: center;
+}
+
+.offline {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 10px;
+  background: #1C2540;
+  color: #FFFFFF;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  main {
+    max-width: 900px;
+  }
+
+  #deckList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .deck {
+    margin-bottom: 0;
+  }
+
+  .flashcard {
+    height: 340px;
+  }
+
+  .face {
+    font-size: 30px;
+  }
+}
